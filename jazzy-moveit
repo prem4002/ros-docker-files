@@ -1,0 +1,32 @@
+FROM osrf/ros:jazzy-desktop-full
+
+ENV DEBIAN_FRONTEND=noninteractive
+ENV RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
+
+RUN apt-get update && apt-get install -y \
+    # MoveIt
+    ros-jazzy-moveit \
+    \
+    # ROS 2 Control (required for MoveIt execution)
+    ros-jazzy-ros2-control \
+    ros-jazzy-ros2-controllers \
+    ros-jazzy-controller-manager \
+    \
+    # State publishers (visualization / fake control)
+    ros-jazzy-joint-state-publisher \
+    ros-jazzy-joint-state-publisher-gui \
+    ros-jazzy-robot-state-publisher \
+    \
+    # DDS
+    ros-jazzy-rmw-cyclonedds-cpp \
+    \
+    # Dev tools
+    python3-colcon-common-extensions \
+    git \
+    gedit \
+    && rm -rf /var/lib/apt/lists/*
+
+# Source ROS only (no workspace baked in)
+RUN echo "source /opt/ros/jazzy/setup.bash" >> /root/.bashrc
+
+CMD ["bash"]
